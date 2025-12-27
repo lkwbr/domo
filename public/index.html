@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Domo Rumble</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo-mark"></div>
+          <div class="brand-text">
+            <div class="brand-title">DOMO RUMBLE</div>
+            <div class="brand-sub">Realtime robot competition arena</div>
+          </div>
+        </div>
+        <div class="round-card">
+          <div class="round-label">Round <span id="roundId">0</span></div>
+          <div class="round-meta">
+            <span id="modeLabel">Mode</span>
+            <span id="stateLabel">Waiting</span>
+            <span id="timeLeft">--:--</span>
+          </div>
+        </div>
+        <div class="mode-select-inline">
+          <div class="mode-title">Mode Select</div>
+          <label class="field compact">
+            <span>Game</span>
+            <select id="gameModeSelect">
+              <option value="grid_bots">Grid Bots</option>
+              <option value="slap_off">Slap Off</option>
+            </select>
+          </label>
+          <label class="field compact" id="gridModeRow">
+            <span>Grid</span>
+            <select id="gridModeSelect">
+              <option value="battle_bots">Battle Bots</option>
+              <option value="search_destroy">Search & Destroy</option>
+            </select>
+          </label>
+          <div id="modeHint" class="mode-hint inline">Applies next round.</div>
+        </div>
+        <div class="top-actions" id="adminControls">
+          <button id="adminStartBtn" class="btn primary">Start Round</button>
+          <button id="adminEndBtn" class="btn ghost">End Round</button>
+          <div id="adminStatus" class="admin-status">Waiting for players.</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="panel left">
+          <div class="panel-section">
+            <h3>Roster</h3>
+            <div id="roster" class="roster"></div>
+          </div>
+          <div class="panel-section">
+            <h3>Telemetry</h3>
+            <div class="telemetry">
+              <div class="telemetry-row"><span>Scan</span><strong id="scanResult">--</strong></div>
+              <div class="telemetry-row"><span>Latency</span><strong id="latency">--</strong></div>
+            </div>
+          </div>
+          <div class="panel-section">
+            <h3>Spectator</h3>
+            <div class="help">
+              <p>This view is read-only for watching matches.</p>
+              <p>Open <strong>?admin=1</strong> to control rounds and modes.</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="arena">
+          <div class="canvas-wrap">
+            <canvas id="game" width="960" height="576"></canvas>
+            <div id="countdownOverlay" class="overlay"></div>
+            <div id="eventToast" class="event-toast"></div>
+            <div id="eventBoard" class="event-board">
+              <div class="event-board-title">Elimination</div>
+              <div id="eventBoardSubtitle" class="event-board-subtitle"></div>
+              <div id="eventLeaderboard" class="event-leaderboard"></div>
+            </div>
+          </div>
+          <div class="arena-footer">
+            <div class="pill">Level <span id="levelId">--</span></div>
+            <div class="pill">Targets <span id="targetsRemaining">--</span></div>
+            <div class="pill">Action <span id="lastAction">--</span></div>
+          </div>
+        </section>
+
+        <aside class="panel right">
+          <div class="panel-section">
+            <h3>Action Space</h3>
+            <div id="actionSpace" class="action-space"></div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <div>Press Ready when your agent is running. The round begins on the server countdown.</div>
+      </footer>
+    </div>
+
+    <script src="client.js"></script>
+  </body>
+</html>
